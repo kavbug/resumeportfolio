@@ -93,10 +93,28 @@ export function validateContactForm(rawData) {
 /**
  * Reads and verifies EmailJS environment configuration without embedding secrets.
  */
-export function getEmailJSConfig(env = import.meta.env) {
-  const serviceId = (env?.VITE_EMAILJS_SERVICE_ID || '').trim();
-  const templateId = (env?.VITE_EMAILJS_TEMPLATE_ID || '').trim();
-  const publicKey = (env?.VITE_EMAILJS_PUBLIC_KEY || '').trim();
+export function getEmailJSConfig(envOverride) {
+  const hasViteEnv = typeof import.meta !== 'undefined' && typeof import.meta.env !== 'undefined';
+
+  const rawServiceId = envOverride
+    ? envOverride.VITE_EMAILJS_SERVICE_ID
+    : hasViteEnv
+      ? import.meta.env.VITE_EMAILJS_SERVICE_ID
+      : '';
+  const rawTemplateId = envOverride
+    ? envOverride.VITE_EMAILJS_TEMPLATE_ID
+    : hasViteEnv
+      ? import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+      : '';
+  const rawPublicKey = envOverride
+    ? envOverride.VITE_EMAILJS_PUBLIC_KEY
+    : hasViteEnv
+      ? import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      : '';
+
+  const serviceId = (rawServiceId || '').trim();
+  const templateId = (rawTemplateId || '').trim();
+  const publicKey = (rawPublicKey || '').trim();
 
   const isPlaceholder = (val) => !val || val.startsWith('your_emailjs_');
 
