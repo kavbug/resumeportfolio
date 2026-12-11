@@ -1,3 +1,5 @@
+const BASE_URL = import.meta.env?.BASE_URL ?? '/';
+
 export const PERSONAL_INFO = {
   name: 'Kaveri B',
   brand: 'KAVERI B.',
@@ -12,7 +14,7 @@ export const PERSONAL_INFO = {
   linkedin: 'https://www.linkedin.com/in/kaveri-b-48b458350/',
   cgpa: '8.76',
   graduationYear: '2028',
-  resumeFile: '/Kaveri_B_Resume.pdf',
+  resumeFile: `${BASE_URL}Kaveri_B_Resume.pdf`,
   resumeFileName: 'Kaveri_B_Resume.pdf',
 };
 
